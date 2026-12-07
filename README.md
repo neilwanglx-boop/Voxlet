@@ -7,6 +7,10 @@ Voxlet is a macOS hold-to-talk dictation app powered primarily by **Alibaba Dash
 - **Qwen Cloud (Default)**: Connects to Alibaba DashScope (defaulting to `qwen-audio-3.1-asr-flash`) with real-time duplex WebSocket streaming, language hints, and vocabulary hotword weights — zero local model disk or RAM footprint.
 - **Whisper (Offline Backup)**: Runs [whisper.cpp](https://github.com/ggml-org/whisper.cpp) locally on Apple Silicon GPU for air-gapped offline dictation, noisy environments, or English-heavy technical jargon, with one-click local storage cleanup in Settings.
 
+## Demo
+
+https://github.com/user-attachments/assets/8ab1bd73-d5b0-4269-b3c7-e8676b4f6d07
+
 ![Voxlet Overlay](design/overlay-preview.png)
 
 <p>

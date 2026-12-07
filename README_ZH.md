@@ -7,6 +7,10 @@ Voxlet 是一个以**千问云端 API**为主、保留 **Whisper 本地离线备
 - **千问云端（默认）**：调用阿里云百炼（默认 `qwen-audio-3.1-asr-flash`），支持实时流式边说边显示、语言提示与热词权重，无需下载本地模型、零额外磁盘与内存占用。
 - **Whisper（离线备选）**：基于 [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 在 Apple Silicon GPU 上运行离线识别，适合完全断网、嘈杂环境或高密度英文术语场景；支持在设置中一键清理本地模型释放空间。
 
+## 演示视频
+
+https://github.com/user-attachments/assets/8ab1bd73-d5b0-4269-b3c7-e8676b4f6d07
+
 ![Voxlet Overlay](design/overlay-preview-zh.png)
 
 <p>
