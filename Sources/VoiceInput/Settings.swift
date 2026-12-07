@@ -318,7 +318,7 @@ final class Settings: ObservableObject {
         let suite = UserDefaults(suiteName: suiteName)!
         suite.set(english ? InterfaceLanguage.english.rawValue : InterfaceLanguage.chinese.rawValue, forKey: InterfaceLanguage.defaultsKey)
         suite.set(RecognitionEngine.qwenCloud.rawValue, forKey: Key.engine)
-        suite.set("zh-CN", forKey: Key.locale)
+        suite.set(english ? "en-US" : "zh-CN", forKey: Key.locale)
         suite.set(HotkeyChoice.rightOption.rawValue, forKey: Key.hotkey)
         suite.set(true, forKey: Key.cloudStreaming)
         suite.set(true, forKey: Key.removeFillers)
@@ -330,7 +330,10 @@ final class Settings: ObservableObject {
         suite.set(Self.defaultTypingSpeed, forKey: Key.savedSecondsSpeed)
         suite.set(["Swift", "macOS", "Kubernetes", "PostgreSQL", "V09", "思维复 → Swift"], forKey: Key.vocabulary)
         let now = Date()
-        let entries = [
+        let entries = english ? [
+            HistoryEntry(text: "I just built a macOS menu bar app in Swift; let's review the release plan at 3 PM.", date: now.addingTimeInterval(-300), duration: 7.4, appName: "Slack"),
+            HistoryEntry(text: "Please check the Kubernetes rollout status before merging PR1.", date: now.addingTimeInterval(-2_400), duration: 6.1, appName: "Xcode"),
+        ] : [
             HistoryEntry(text: "今天下午三点我们开个会，讨论新版本的发布计划。", date: now.addingTimeInterval(-300), duration: 7.4, appName: "Slack"),
             HistoryEntry(text: "Please check the Kubernetes rollout status before merging PR1.", date: now.addingTimeInterval(-2_400), duration: 6.1, appName: "Xcode"),
         ]

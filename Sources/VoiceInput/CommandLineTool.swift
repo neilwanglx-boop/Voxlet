@@ -458,6 +458,17 @@ enum CommandLineTool {
         app.setActivationPolicy(.accessory)
         let demoMode = CommandLine.arguments.contains("--demo")
         let englishMode = CommandLine.arguments.contains("--english")
+        let savedStdLang = UserDefaults.standard.object(forKey: InterfaceLanguage.defaultsKey)
+        if englishMode {
+            UserDefaults.standard.set(InterfaceLanguage.english.rawValue, forKey: InterfaceLanguage.defaultsKey)
+        }
+        defer {
+            if let savedStdLang {
+                UserDefaults.standard.set(savedStdLang, forKey: InterfaceLanguage.defaultsKey)
+            } else {
+                UserDefaults.standard.removeObject(forKey: InterfaceLanguage.defaultsKey)
+            }
+        }
         let demo = demoMode ? Settings.demo(english: englishMode) : nil
         defer { demo?.cleanup() }
         let activeSettings = demo?.settings ?? Settings.shared
@@ -566,6 +577,18 @@ enum CommandLineTool {
 
     /// Renders each overlay state over a sample backdrop, for checking the design without a microphone.
     private static func renderOverlayPreview(to url: URL) throws {
+        let english = CommandLine.arguments.contains("--english")
+        let savedLang = UserDefaults.standard.object(forKey: InterfaceLanguage.defaultsKey)
+        if english {
+            UserDefaults.standard.set(InterfaceLanguage.english.rawValue, forKey: InterfaceLanguage.defaultsKey)
+        }
+        defer {
+            if let savedLang {
+                UserDefaults.standard.set(savedLang, forKey: InterfaceLanguage.defaultsKey)
+            } else {
+                UserDefaults.standard.removeObject(forKey: InterfaceLanguage.defaultsKey)
+            }
+        }
         func model(_ configure: (OverlayModel) -> Void) -> OverlayModel {
             let model = OverlayModel()
             model.visible = true
@@ -576,7 +599,13 @@ enum CommandLineTool {
             configure(model)
             return model
         }
-        let models = [
+        let models = english ? [
+            model { _ in },
+            model { $0.text = "Let's meet at 3 PM to review the new release plan" },
+            model { $0.locked = true; $0.text = "Remember to bring your laptop" },
+            model { $0.phase = .processing; $0.text = "Let's meet at 3 PM to review the release" },
+            model { $0.phase = .message("Copied to clipboard — press ⌘V to paste", icon: "doc.on.clipboard") },
+        ] : [
             model { _ in },
             model { $0.text = "今天下午3点我们开个会，讨论一下新版本的发布计划" },
             model { $0.locked = true; $0.text = "记得带上电脑" },
