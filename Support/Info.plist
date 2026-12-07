@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>local.voiceinput.app</string>
+	<key>CFBundleName</key>
+	<string>Voxlet</string>
+	<key>CFBundleDisplayName</key>
+	<string>Voxlet</string>
+	<key>CFBundleExecutable</key>
+	<string>Voxlet</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh_CN</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Voxlet 需要使用麦克风听写你说的话。使用本地 Whisper 时识别全程在本机完成；使用千问云端时音频仅通过加密连接发送至你配置的阿里云百炼 API。Voxlet uses the microphone for dictation. Local Whisper stays entirely on this Mac; Qwen Cloud sends audio over HTTPS only to the Alibaba DashScope API you configure.</string>
+</dict>
+</plist>
