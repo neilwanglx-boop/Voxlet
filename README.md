@@ -7,6 +7,12 @@ Voxlet is a macOS hold-to-talk dictation app powered primarily by **Alibaba Dash
 - **Qwen Cloud (Default)**: Connects to Alibaba DashScope (defaulting to `qwen-audio-3.1-asr-flash`) with real-time duplex WebSocket streaming, language hints, and vocabulary hotword weights — zero local model disk or RAM footprint.
 - **Whisper (Offline Backup)**: Runs [whisper.cpp](https://github.com/ggml-org/whisper.cpp) locally on Apple Silicon GPU for air-gapped offline dictation, noisy environments, or English-heavy technical jargon, with one-click local storage cleanup in Settings.
 
+## Why Voxlet?
+
+- **Speak faster than you type — capture thoughts in flow**: Natural speech (~150–200 words/chars per minute) is roughly 3× faster than typical typing (40–60/min). Even fast typists rarely outpace natural speech — and talking lets you get raw thoughts out the instant they appear, without losing momentum to spelling, punctuation, or backspacing.
+- **Works in any text box, anywhere on macOS**: Zero lock-in to apps that have built-in voice buttons. Slack, WeChat, Teams, Mail, Outlook, VS Code, Cursor, Terminal, Notion, browser forms, or AI chat boxes — anywhere your cursor can type, holding your hotkey dictates straight into it.
+- **Ultra-low cost, no subscription (BYOK)**: Skip recurring $10–15/month SaaS fees. Voxlet is free and open source — bring your own Alibaba DashScope / DeepSeek API key and pay tiny native pay-as-you-go rates (billed in CNY, pennies per day even for heavy use), or switch to local Whisper for completely free offline dictation.
+
 ## Demo
 
 https://github.com/user-attachments/assets/8ab1bd73-d5b0-4269-b3c7-e8676b4f6d07
