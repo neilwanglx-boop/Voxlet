@@ -1,5 +1,11 @@
 # Voxlet
 
+[![macOS 14+](https://img.shields.io/badge/macOS-14%2B-007AFF?logo=apple&logoColor=white)](https://www.apple.com/macos/)
+[![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-M1%20%E2%80%93%20M4-333333?logo=apple&logoColor=white)](#requirements)
+[![Swift](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)](Package.swift)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/neilwanglx-boop/Voxlet?label=Release&color=6E56CF)](https://github.com/neilwanglx-boop/Voxlet/releases/latest)
+
 [中文文档](README_ZH.md)
 
 Voxlet is a macOS hold-to-talk dictation app powered primarily by **Alibaba DashScope (Qwen Cloud ASR)** with an optional **on-device Whisper (whisper.cpp)** offline backup. Hold your hotkey, speak, and release — your words are automatically typed into whichever app has focus.
@@ -12,6 +18,15 @@ Voxlet is a macOS hold-to-talk dictation app powered primarily by **Alibaba Dash
 - **Speak faster than you type — capture thoughts in flow**: Natural speech (~150–200 words/chars per minute) is roughly 3× faster than typical typing (40–60/min). Even fast typists rarely outpace natural speech — and talking lets you get raw thoughts out the instant they appear, without losing momentum to spelling, punctuation, or backspacing.
 - **Works in any text box, anywhere on macOS**: Zero lock-in to apps that have built-in voice buttons. Slack, WeChat, Teams, Mail, Outlook, VS Code, Cursor, Terminal, Notion, browser forms, or AI chat boxes — anywhere your cursor can type, holding your hotkey dictates straight into it.
 - **Ultra-low cost, no subscription (BYOK)**: Skip recurring $10–15/month SaaS fees. Voxlet is free and open source — bring your own Alibaba DashScope / DeepSeek API key and pay tiny native pay-as-you-go rates (billed in CNY, pennies per day even for heavy use), or switch to local Whisper for completely free offline dictation.
+
+| Feature | Voxlet | Paid Subscriptions (e.g. Wispr Flow) | macOS Built-in Dictation |
+| --- | --- | --- | --- |
+| **Cost** | **Free & Open Source** (tiny BYOK API or \$0 offline) | \$10–15 / month | Free |
+| **Works in any app / text box** | **Yes** | Yes | Yes |
+| **Live streaming preview** | **Yes** (Qwen Cloud) | Yes | Partial |
+| **100% offline backup** | **Yes** (`whisper.cpp` GPU) | Limited / Cloud-first | OS-dependent |
+| **Speak Chinese → Type English** | **Yes** (auto app tone) | Varies | No |
+| **Direct native CN/EN APIs** | **DashScope / DeepSeek / OpenAI** | Managed cloud | Apple servers / on-device |
 
 ## Demo
 
@@ -51,7 +66,17 @@ https://github.com/user-attachments/assets/8ab1bd73-d5b0-4269-b3c7-e8676b4f6d07
 - **OS & Hardware**: macOS 14.0 (Sonoma) or later on Apple Silicon
 - **Build Tools**: Xcode Command Line Tools (`xcode-select --install`; full Xcode is not required)
 
-## Build & Test
+## Download, Build & Test
+
+### Quick Download (Prebuilt App)
+
+Download `Voxlet-v0.1.0-macos-arm64.zip` from the [Latest GitHub Release](https://github.com/neilwanglx-boop/Voxlet/releases/latest), unzip it, move `Voxlet.app` to `/Applications`, and clear macOS Gatekeeper quarantine before first launch:
+
+```bash
+xattr -cr /Applications/Voxlet.app
+```
+
+### Build from Source
 
 1. Download the prebuilt Apple Silicon `whisper.framework` (~7 MB, SHA-256 verified):
 
@@ -83,13 +108,9 @@ RELEASE_BUILD=1 ./build.sh
 scripts/run-tests.sh
 ```
 
-### Prebuilt Releases & Gatekeeper
+### Gatekeeper Note
 
-If you download a prebuilt `.zip` / `.dmg` from GitHub Releases without Apple Developer ID notarization, macOS Gatekeeper may block the first launch. Clear the quarantine attribute after moving it to `/Applications`, or build locally with `./build.sh` (~30 s, no Gatekeeper prompt):
-
-```bash
-xattr -cr /Applications/Voxlet.app
-```
+Because GitHub Release builds use self-signing rather than paid Apple Developer ID notarization, macOS Gatekeeper blocks the first launch of downloaded `.zip` archives unless you run `xattr -cr /Applications/Voxlet.app` (or build locally with `./build.sh` in ~30 s, which triggers no Gatekeeper prompt).
 
 ## Whisper Local Models
 

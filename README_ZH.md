@@ -1,5 +1,11 @@
 # Voxlet
 
+[![macOS 14+](https://img.shields.io/badge/macOS-14%2B-007AFF?logo=apple&logoColor=white)](https://www.apple.com/macos/)
+[![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-M1%20%E2%80%93%20M4-333333?logo=apple&logoColor=white)](#系统要求)
+[![Swift](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)](Package.swift)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/neilwanglx-boop/Voxlet?label=Release&color=6E56CF)](https://github.com/neilwanglx-boop/Voxlet/releases/latest)
+
 [English](README.md)
 
 Voxlet 是一个以**千问云端 API**为主、保留 **Whisper 本地离线备选**的 macOS 语音输入工具：按住快捷键说话，松开后文字自动输入到当前光标所在的任何应用。
@@ -12,6 +18,15 @@ Voxlet 是一个以**千问云端 API**为主、保留 **Whisper 本地离线备
 - **说话天然比打字快，想到就能立刻说**：自然语速通常在 150–200 字/分左右，大约是日常打字速度（40–60 字/分）的 3 倍——哪怕打字很快，也很难追上开口说话的速度。更重要的是「想到即说」不打断思路，先把完整想法一口气说出来，口头禅、断句和错别字交给 Voxlet 自动整理。
 - **不限软件与输入框，任何有光标的地方都能用**：不再受限于单个软件有没有自带语音按钮。无论是 Slack、微信、Teams、邮件、VS Code、Cursor、终端、Notion、浏览器表单还是各类 AI 对话框，只要有输入框，按住快捷键就能直接语音上屏。
 - **无高昂订阅费，使用成本极低**：完全开源免费，无需每月支付动辄数十至上百元的会员订阅。直接接入你自己的阿里云百炼 / DeepSeek 原生 API，按量以人民币结算，重度使用成本也极低；切到 Whisper 本地离线模式更可做到零 API 费用。
+
+| 对比项 | Voxlet | 订阅制商业工具（如 Wispr Flow） | macOS 系统自带听写 |
+| --- | --- | --- | --- |
+| **使用成本** | **开源免费**（按量人民币计费 / 离线零费用） | 约 ¥70–100+ / 月 | 免费 |
+| **任意软件/输入框通用** | **支持** | 支持 | 支持 |
+| **说话实时流式预览** | **支持**（千问流式） | 支持 | 部分支持 |
+| **断网本地离线备选** | **支持**（`whisper.cpp` GPU） | 依赖云端为主 | 视系统语言包而定 |
+| **说中文直接输出英文** | **支持**（按场景匹配语气） | 视方案而定 | 不支持 |
+| **密钥与数据归属** | **自有 API Key · 历史纯本地** | 托管云端账号 | Apple 服务/本机 |
 
 ## 演示视频
 
@@ -53,6 +68,16 @@ https://github.com/user-attachments/assets/8ab1bd73-d5b0-4269-b3c7-e8676b4f6d07
 
 ## 下载、编译与测试
 
+### 快速下载（预编译安装包）
+
+前往 [GitHub Releases 最新版本](https://github.com/neilwanglx-boop/Voxlet/releases/latest) 下载 `Voxlet-v0.1.0-macos-arm64.zip`，解压后将 `Voxlet.app` 拖入「应用程序」文件夹，并在首次打开前执行一次以下命令解除 Gatekeeper 隔离提示：
+
+```bash
+xattr -cr /Applications/Voxlet.app
+```
+
+### 从源码编译
+
 1. 首次编译前下载 Apple Silicon 版 `whisper.framework`（约 7 MB，含 SHA-256 校验）：
 
 ```bash
@@ -83,13 +108,9 @@ RELEASE_BUILD=1 ./build.sh
 scripts/run-tests.sh
 ```
 
-### 预编译安装包与 Gatekeeper 说明
+### Gatekeeper 说明
 
-如果从 GitHub Releases 下载未经过 Apple Developer ID 公证的预编译 `.zip` / `.dmg` 安装包，首次打开可能会触发 macOS「无法验证开发者」提示。你可以执行以下命令清除隔离属性后打开，或直接用上面的 `./build.sh` 本地编译（约 30 秒，无拦截）：
-
-```bash
-xattr -cr /Applications/Voxlet.app
-```
+GitHub Releases 预编译包未经过付费 Apple Developer ID 公证，首次打开需执行上方 `xattr -cr /Applications/Voxlet.app` 清除隔离属性；若按上面步骤本地跑 `./build.sh` 编译（约 30 秒），则不会触发任何系统拦截提示。
 
 ## Whisper 本地模型
 
